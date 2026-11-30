@@ -400,7 +400,7 @@ export const PROJECTS: Project[] = [
       h: 1365,
       alt: "The lab results follow-up workflow in n8n: registration, critical and routine reminder ladders, confirmation webhooks",
     },
-    links: { source: `${GH}/clinic-lab-escalation-system` },
+    links: { source: `${DEMOS}/clinic-lab-escalation-system` },
     caseStudy: {
       projectStatus:
         "Built and working in n8n, but not production-ready. The repo includes a readiness audit, and because this touches health information, the most important next steps are webhook authentication, retries, idempotency and patient-data privacy.",
@@ -470,7 +470,7 @@ export const PROJECTS: Project[] = [
       h: 1016,
       alt: "The collections router workflow in n8n: daily trigger, risk agent, confidence check, routing to SMS, WhatsApp, legal or human review",
     },
-    links: { source: `${GH}/loan-collection-system` },
+    links: { source: `${DEMOS}/loan-collection-system` },
     caseStudy: {
       projectStatus:
         "Built and working in n8n, but not production-ready. Before this handles real money, the readiness audit puts webhook authentication, retries, idempotency and monitoring first.",
