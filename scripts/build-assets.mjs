@@ -22,14 +22,21 @@ const FONTS = [
   ["@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-ext-400-normal.woff2", "plex-mono-latin-ext-400.woff2"],
 ];
 
-await mkdir(pub("fonts"), { recursive: true });
-for (const [from, to] of FONTS) await copyFile(mod(from), pub("fonts", to));
-console.log(`fonts: ${FONTS.length} files -> public/fonts`);
+// ONLY=portrait npm run assets rebuilds just the portrait crops (ONLY=fonts just the fonts).
+const only = process.env.ONLY;
+if (!only || only === "fonts") {
+  await mkdir(pub("fonts"), { recursive: true });
+  for (const [from, to] of FONTS) await copyFile(mod(from), pub("fonts", to));
+  console.log(`fonts: ${FONTS.length} files -> public/fonts`);
+}
 
 // ---------- 2. portrait ----------
-// assets/portrait.jpg is a 1254x1254 studio headshot on grey. Both crops get the same soft warm light from the
+// assets/portrait.jpg is a square studio headshot on grey, any size: the crops scale with it. Both crops get the same soft warm light from the
 // upper right, so the grey backdrop sits in the site's palette. The face itself is not retouched.
+if (!only || only === "portrait") {
 await mkdir(pub("media"), { recursive: true });
+const { width: side } = await sharp(asset("portrait.jpg")).metadata();
+const px = (n) => Math.round((n / 1254) * side); // the crop was framed on a 1254 px headshot
 
 const warmLight = (w, h) =>
   Buffer.from(
@@ -45,7 +52,7 @@ const warmLight = (w, h) =>
 
 // Hero medallion: head and shoulders, square.
 await sharp(asset("portrait.jpg"))
-  .extract({ left: 67, top: 60, width: 1120, height: 1120 })
+  .extract({ left: px(67), top: px(60), width: px(1120), height: px(1120) })
   .resize(1000, 1000, { kernel: "lanczos3" })
   .composite([{ input: warmLight(1000, 1000), blend: "soft-light" }])
   .webp({ quality: 86 })
@@ -53,9 +60,10 @@ await sharp(asset("portrait.jpg"))
 
 // About: the full height at 4:5, at full resolution.
 await sharp(asset("portrait.jpg"))
-  .extract({ left: 125, top: 0, width: 1003, height: 1254 })
-  .composite([{ input: warmLight(1003, 1254), blend: "soft-light" }])
+  .extract({ left: px(125), top: 0, width: px(1003), height: side })
+  .composite([{ input: warmLight(px(1003), side), blend: "soft-light" }])
   .webp({ quality: 86 })
   .toFile(pub("media", "portrait.webp"));
 
-console.log("portrait: portrait-warm.webp (1000x1000), portrait.webp (1003x1254)");
+console.log(`portrait: portrait-warm.webp (1000x1000), portrait.webp (${px(1003)}x${side})`);
+}

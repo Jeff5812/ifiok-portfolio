@@ -18,8 +18,8 @@ export function About({ as: Heading = "h2" }: { as?: "h1" | "h2" }) {
             <Image
               src="/media/portrait.webp"
               alt="Ifiok Columba"
-              width={1003}
-              height={1254}
+              width={819}
+              height={1024}
               sizes="(max-width: 900px) 90vw, 460px"
               priority={Heading === "h1"}
             />
