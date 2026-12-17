@@ -8,7 +8,24 @@ import s from "./Closing.module.css";
 
 const FACTS = ["Based in Nigeria", "Works remotely", "Python", "TypeScript", "SQL", "n8n"];
 
-/** Bio, facts and certificate. On /about the title is the page's h1. */
+const CERTS = [
+  {
+    title: "AI Automation · TechCrush",
+    issued: "15-week program · issued 31 August 2026",
+    id: "TEC-6BF8BE3F",
+    src: "/media/certificate-techcrush.webp",
+    alt: "TechCrush certificate of completion in AI Automation, awarded to Ifiok Michael Columba",
+  },
+  {
+    title: "Cloud Computing · TechCrush",
+    issued: "15-week program · issued 17 December 2026",
+    id: "TEC-EE4975D1",
+    src: "/media/certificate-techcrush-cloud.webp",
+    alt: "TechCrush certificate of completion in Cloud Computing, awarded to Ifiok Michael Columba",
+  },
+];
+
+/** Bio, facts and certificates. On /about the title is the page's h1. */
 export function About({ as: Heading = "h2" }: { as?: "h1" | "h2" }) {
   return (
     <section id="about" className={`wrap ${Heading === "h1" ? s.pageTop : "section"}`} aria-labelledby="about-title">
@@ -50,23 +67,20 @@ export function About({ as: Heading = "h2" }: { as?: "h1" | "h2" }) {
             ))}
           </ul>
 
-          <div className={`glass ${s.cert}`} data-reveal>
-            <div className={s.certImg}>
-              <Lightbox
-                src="/media/certificate-techcrush.webp"
-                alt="TechCrush certificate of completion in AI Automation, awarded to Ifiok Michael Columba"
-                width={1200}
-                height={855}
-                sizes="220px"
-                fit="contain"
-              />
-            </div>
-            <div>
-              <p className={s.certTitle}>AI Automation · TechCrush</p>
-              <p className={s.certMeta}>15-week program · issued 31 August 2026</p>
-              <p className={s.certMeta}>Credential TEC-6BF8BE3F</p>
-            </div>
-          </div>
+          <ul role="list" className={s.certs}>
+            {CERTS.map((c) => (
+              <li key={c.id} className={`glass ${s.cert}`} data-reveal>
+                <div className={s.certImg}>
+                  <Lightbox src={c.src} alt={c.alt} width={1200} height={855} sizes="220px" fit="contain" />
+                </div>
+                <div>
+                  <p className={s.certTitle}>{c.title}</p>
+                  <p className={s.certMeta}>{c.issued}</p>
+                  <p className={s.certMeta}>Credential {c.id}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
