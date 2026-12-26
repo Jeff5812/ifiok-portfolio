@@ -9,7 +9,7 @@ const RULES = [
   {
     title: "The AI suggests, my code decides",
     body: "The model reads the message or screenshot and suggests what should happen. Then plain code, with no AI in it, checks whether that's allowed.",
-    proof: { label: "chatreceipt · TECHNICAL_DECISIONS.md", href: `${GH}/chatreceipt/blob/main/TECHNICAL_DECISIONS.md` },
+    proof: { label: "chatreceipt · TECHNICAL_DECISIONS.md", href: `${GH}/chatreceipt/blob/main/docs/TECHNICAL_DECISIONS.md` },
   },
   {
     title: "Important rules live in the database",
@@ -29,7 +29,7 @@ const RULES = [
   {
     title: "Test it and write it down",
     body: "I test the AI on data it hasn't seen, look at the worst mistakes first, and keep a written list of what isn't finished yet.",
-    proof: { label: "chatreceipt · TESTING.md", href: `${GH}/chatreceipt/blob/main/TESTING.md` },
+    proof: { label: "chatreceipt · TESTING.md", href: `${GH}/chatreceipt/blob/main/docs/TESTING.md` },
   },
 ];
 
@@ -67,7 +67,7 @@ export default function Method() {
               code the same way I check any model output, with tests, evaluations and live checks, before it ships. You
               can see this in my repos, co-authored commits included.
             </p>
-            <a href={`${GH}/chatreceipt/blob/main/CLAUDE.md`} className={s.proof}>
+            <a href={`${GH}/chatreceipt/blob/main/docs/ai-extraction-spec.md`} className={s.proof}>
               See Chat Receipt&rsquo;s rules file <Icon name="arrowUpRight" />
             </a>
           </article>
