@@ -65,7 +65,7 @@ export default function Method() {
             <p className={s.body}>
               I write the product&rsquo;s rules first, then use AI coding agents to build against them. I check their
               code the same way I check any model output, with tests, evaluations and live checks, before it ships. You
-              can see this in my repos, co-authored commits included.
+              can see this in my repos.
             </p>
             <a href={`${GH}/chatreceipt/blob/main/docs/ai-extraction-spec.md`} className={s.proof}>
               See Chat Receipt&rsquo;s rules file <Icon name="arrowUpRight" />
