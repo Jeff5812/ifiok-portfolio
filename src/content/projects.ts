@@ -176,7 +176,7 @@ export const PROJECTS: Project[] = [
     links: { live: "https://mayor-edits.vercel.app", source: `${GH}/mayor-edits` },
     caseStudy: {
       projectStatus:
-        "Live and in use by the client. It's built on Next.js 16 with Cache Components, so public pages are cached and refresh the moment the owner publishes, and normal visits never touch the database. I'm keeping it small on purpose. New features get added when there's a real reason for them.",
+        "Live and in use by the client. It's built on Next.js 16 with Cache Components, so public pages are cached and refresh the moment the owner publishes, and normal visits never touch the database.",
       architecture:
         "The public page reads published projects through a cache tag that every admin change expires, so updates show up instantly without a redeploy. It never reads cookies and never gets a video's storage key.\n\nTo upload, the browser asks the server what to send. The server checks that it's the admin, then returns signed links for each missing 8 MiB part, and the browser sends the parts straight to R2, three at a time, with retries. To finish, the server lists what R2 has, completes the upload, checks the size and updates the project. Uploads belong to the tab rather than the page, so the owner can keep working while one runs.\n\nPlayback only starts when a visitor presses play. A route reads the project as an anonymous visitor (so row-level security only finds published films) and returns a one-hour signed link. Subtitles sit next to each video in R2 as WebVTT files. The automatic ones are made in the owner's browser and through Workers AI, and they go through the same checks as an uploaded file.",
       decisions: [
@@ -233,10 +233,10 @@ export const PROJECTS: Project[] = [
       "Supabase Postgres has the final say, with database constraints that make double booking impossible, not just unlikely",
       "A customer's own retried request is recognized and confirmed instead of being rejected as a false conflict",
       "Duplicate Telegram message deliveries are dropped before they ever reach the agent",
-      "If the database rejects a booking after the calendar event already exists, the event is deleted automatically, so the two systems never drift out of sync",
+      "If the database rejects a booking after the calendar event already exists, the event is deleted automatically, so a refused booking doesn't stay on the calendar",
     ],
     outcome:
-      "The result is a receptionist that never double-books, never leaves the calendar and the database disagreeing about what happened, and treats its own model's confidence as advice, not the final word. It's the clearest, smallest version of that pattern I could build end to end.",
+      "The result is a receptionist that can't double-book, takes the calendar event back when the database refuses a booking, and treats its own model's confidence as advice, not the final word. It's the clearest, smallest version of that pattern I could build end to end.",
     proof: ["Double booking blocked by a Postgres constraint", "7 tools served over MCP", "Automatic calendar rollback"],
     image: {
       src: "/media/canvas-meridian-agent.webp",
@@ -257,7 +257,7 @@ export const PROJECTS: Project[] = [
     links: { source: `${DEMOS}/meridian-scheduling-agent` },
     caseStudy: {
       projectStatus:
-        "Fully built and tested in a local n8n environment, including the MCP tool server, the confidence-gated booking flow and the automatic rollback path. This is a working prototype that demonstrates the architecture, not a production deployment. Before real customers use it, the MCP endpoint needs to move off a local tunnel, and the availability logic needs load testing with bookings closer together than manual testing can produce.",
+        "Fully built and tested in a local n8n environment, including the MCP tool server, the database-checked booking flow and the automatic rollback path. This is a working prototype that demonstrates the architecture, not a production deployment. Before real customers use it, the MCP endpoint needs to move off a local tunnel, and the availability logic needs load testing with bookings closer together than manual testing can produce.",
       architecture:
         "Two workflows, connected over MCP. The Telegram agent workflow receives the message, builds a stable customer identity from the Telegram user ID, and claims message-level idempotency in Postgres before anything else happens. A duplicate delivery throws a unique-constraint violation and is dropped instead of being processed twice. The message then goes to a Gemini-backed agent with access to seven tools exposed by the second workflow, the MCP calendar server.\n\nThe agent calls those tools in a fixed order that the system prompt enforces. For a booking, Calendar acts first and creates the event, then Supabase is asked to record it, and that's the real gate. Supabase's own rules (a business-hours trigger, a duration limit and an exclusion constraint against overlapping time ranges) decide whether the booking is actually valid, whatever the agent believed when it called the tool. If Supabase rejects it, the agent deletes the calendar event it just created, so a rejected booking never leaves a live event behind.\n\nA second unique constraint on (customer_id, start_time) handles a trickier case, a customer's own retried request. Without it, a timeout and resend would look exactly like two different customers grabbing the same slot. With it, a retry from the same customer returns zero rows and no error and is confirmed as normal, while a real conflict between two customers still throws.",
       decisions: [
@@ -321,7 +321,7 @@ export const PROJECTS: Project[] = [
       "Every conversation turn is logged to Google Sheets for review",
     ],
     outcome:
-      "The bot answers from Stripe's current documentation instead of the model's training data, and declines questions outside its 26 pages instead of guessing. Getting it to say no was the harder engineering problem, and it's the part of this build I'd point to first.",
+      "The bot answers from Stripe's own documentation instead of the model's training data, and declines questions outside its 26 pages instead of guessing. Getting it to say no was the harder engineering problem, and it's the part of this build I'd point to first.",
     proof: ["26 Stripe pages in pgvector", "Tables flattened before embedding", "Declines what it can't answer"],
     image: {
       src: "/media/canvas-stripe-rag.webp",
@@ -542,7 +542,7 @@ export const PROJECTS: Project[] = [
     links: { source: `${DEMOS}/invoice-intake-anomaly-detection` },
     caseStudy: {
       projectStatus:
-        "Fully built and tested end to end in n8n, including Gmail intake, Gemini extraction, math validation and duplicate prevention. Three test invoices (two valid, one duplicate resend) are in the repo to show each path. The next phase is a real approve/reject loop back into the sheet, instead of resolving flagged invoices by hand.",
+        "Fully built and tested end to end in n8n, including Gmail intake, Gemini extraction, math validation and duplicate prevention. Three test invoices (two valid, one duplicate resend) are in the repo to show those paths. I tested the math check with another invoice that had a planted $100 error, and it logged the exact difference. The next phase is a real approve/reject loop back into the sheet, instead of resolving flagged invoices by hand.",
       architecture:
         "A Gmail trigger polls for emails with a PDF attachment and “invoice” in the subject line. The PDF goes to a Gemini-backed extraction step that returns the invoice number, client name, vendor email, total amount, line item sum, invoice date and due date as structured fields.\n\nFrom there the workflow does two independent checks. A Code node recalculates the line items and compares that figure to the stated total, catching any mismatch down to the exact difference. At the same time, a Sheets lookup checks whether that invoice number has already been logged. A Merge node brings both results back together before anything gets written anywhere.\n\nValid, non-duplicate invoices get one row in the Invoices tab and nothing else happens, no alert and no noise. A math discrepancy gets logged and triggers a Slack alert to the billing channel, since that's a real decision someone needs to make. A duplicate is redirected entirely to a separate Duplicates Log tab instead of the main ledger, so there's still a full audit trail, but it never creates a second payable-looking row and never interrupts anyone in Slack.",
       decisions: [
@@ -629,7 +629,7 @@ export const PROJECTS: Project[] = [
       ],
       challenges: [
         "Structured fields alone missed what actually mattered in a lead's message. A big-budget lead who wrote “just exploring” scored the same as one who wrote “need this live by end of month”. I fixed it by sending the message to Gemini for a structured intent and urgency read that feeds into the score but doesn't override it",
-        "A duplicate submission was creating a second CRM row, a second Slack alert and a second Gemini call, tripling the cost and creating conflicting records for the same lead. I fixed it with a lookup-and-merge step before scoring ever runs",
+        "A duplicate submission was creating a second CRM row, a second Slack alert and a second Gemini call, doubling the cost and creating conflicting records for the same lead. I fixed it with a lookup-and-merge step before scoring ever runs",
       ],
       errorHandling: [
         "Gemini calls retry three times, since a temporary API failure or malformed JSON would otherwise drop a valid lead at the scoring step without anyone noticing",
@@ -661,7 +661,7 @@ export const PROJECTS: Project[] = [
 export const ARCHIVE = [
   {
     title: "Global error handler",
-    note: "One n8n error workflow that all my other workflows report to, instead of five separate copies drifting apart.",
+    note: "One n8n error workflow that my other workflows report to, instead of separate copies drifting apart.",
     href: `${DEMOS}/global-error-handler`,
   },
   {

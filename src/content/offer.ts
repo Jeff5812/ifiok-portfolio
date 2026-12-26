@@ -39,7 +39,8 @@ export const SKILLS: SkillGroup[] = [
     icon: "n8n",
     items: [
       { name: "n8n workflow orchestration", project: "lab-results-follow-up" },
-      { name: "WhatsApp, Telegram, Gmail, Sheets & Slack integrations", project: "ai-lead-scoring-and-routing" },
+      { name: "WhatsApp Cloud API integration", project: "chat-receipt" },
+      { name: "Gmail, Google Sheets & Slack integrations", project: "ai-lead-scoring-and-routing" },
       { name: "Escalation & human-in-the-loop design", project: "lab-results-follow-up" },
       { name: "Retries, error workflows & alerting", project: "invoice-intake-anomaly-detection" },
       { name: "Document extraction & validation", project: "invoice-intake-anomaly-detection" },
@@ -70,14 +71,14 @@ export const SERVICES: Service[] = [
     description:
       "n8n workflows that take over repetitive, multi-step work, with retries, error alerts and a person in the loop where it matters.",
     icon: "n8n",
-    project: "lab-results-follow-up",
+    project: "ai-lead-scoring-and-routing",
   },
   {
     title: "AI agents & integrations",
     description:
       "I connect Claude, Gemini or OpenAI to your calendar, database and messaging apps, through tools the model can use but can't misuse.",
     icon: "claude",
-    project: "loan-collections-router",
+    project: "meridian-scheduling-agent",
   },
   {
     title: "Document & data pipelines",

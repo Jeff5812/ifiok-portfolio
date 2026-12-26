@@ -56,8 +56,8 @@ export function About({ as: Heading = "h2" }: { as?: "h1" | "h2" }) {
             customers who chat in Pidgin, free-tier servers and internet that keeps dropping.
           </p>
           <p data-reveal>
-            Before tech, I trained as a nurse. In 2026 I finished TechCrush&rsquo;s AI Automation program, and since then
-            I&rsquo;ve gone from building workflows to building full products, with Python and TypeScript backends,
+            Before tech, I trained as a nurse. In 2026 I finished TechCrush&rsquo;s AI Automation and Cloud Computing
+            programs, and went from building workflows to building full products, with Python and TypeScript backends,
             Postgres databases that enforce their own rules, and evaluations that check the AI before anyone relies on
             it.
           </p>

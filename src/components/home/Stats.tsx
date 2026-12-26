@@ -4,7 +4,7 @@ import s from "./Stats.module.css";
 
 // Every number can be checked: the projects on this site and their public repositories.
 const STATS = [
-  { n: 8, label: "Projects built", note: "2 software products and 6 AI automations" },
+  { n: 8, label: "Projects built", note: "2 software products and 6 automations" },
   { n: 2, label: "Live products", note: "Chat Receipt, my own product, and Mayor Edits, a site I built for a video studio" },
   { n: 960, suffix: "+", label: "Automated tests", note: "Across my two live products" },
   { n: 8, suffix: "/8", label: "Projects with public code", note: "All of it is on GitHub" },
